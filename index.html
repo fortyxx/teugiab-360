@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; connect-src 'none'; img-src data:; script-src 'sha256-4uQa+DIP+QiHBswJQD6H4z6npFJ5cwuCHNz7XtWLCsE='; style-src 'sha256-p8TTjg6OnzwMc+39da48BBOW/BqOD6wuaOswlwkV+II='">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>豆莢羊年禮盒 · 360°</title>
 <meta name="description" content="豆莢羊年禮盒 360° 互動展示。拖曳旋轉，切換白模、藍底裂餅與綠底紅羊。">
@@ -319,6 +321,26 @@ body.photo header,body.photo footer{padding:7px 12px}
  .labels button{min-width:26px}
  #cameraPanel{overflow-y:auto;max-height:calc(100dvh - 96px)}
 }
+[data-skin="0"] .dot{--dot:#fff}
+[data-skin="1"] .dot{--dot:#247bc4}
+[data-skin="2"] .dot{--dot:#3eb444}
+[data-view="0"]{--p:0%}
+[data-view="1"]{--p:25%}
+[data-view="2"]{--p:50%}
+[data-view="3"]{--p:75%}
+[data-bg="studio"]{--swatch:linear-gradient(155deg,#bab9b6,#e7e5e3)}
+[data-bg="#ffffff"]{--swatch:#fff}
+[data-bg="#242524"]{--swatch:#242524}
+[data-bg="#d7b899"]{--swatch:#d7b899}
+[data-bg="#c0cfda"]{--swatch:#c0cfda}
+#shareOptions{background:var(--soft);border-radius:10px;padding:10px;margin-block:7px 3px}
+#shareOptions label{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:4px}
+#sharePhoto{appearance:auto;color:#282722;font:inherit;font-weight:500;min-width:0;padding:6px;background:white;border-radius:7px;border:1px solid var(--rule)}
+#exports #shareHint{font-size:12px;line-height:1.6;margin:7px 0 0}
+#exports #copyHTML{font-weight:600}
+#exports #saveSceneInfo{margin-top:0}
+#note{overflow-wrap:anywhere}
+@media (pointer:coarse){#sharePhoto{font-size:16px;max-width:63%}}
 </style>
 
 </head>
@@ -328,9 +350,9 @@ body.photo header,body.photo footer{padding:7px 12px}
 <header>
  <div class="identity row"><span class="brand" aria-hidden="true"></span><div><h1>豆莢羊年禮盒</h1><div class="dim">248 × 96 × 88 mm</div></div></div>
  <div class="skins row" role="group" aria-label="選擇圖面">
-  <button data-skin="0" aria-pressed="true" title="原始白模"><i class="dot" style="--dot:#fff"></i>白模</button>
-  <button data-skin="1" aria-pressed="false" title="01 · 藍底裂餅"><i class="dot" style="--dot:#247bc4"></i>藍底裂餅</button>
-  <button data-skin="2" aria-pressed="false" title="02 · 綠底紅羊"><i class="dot" style="--dot:#3eb444"></i>綠底紅羊</button>
+  <button data-skin="0" aria-pressed="true" title="原始白模"><i class="dot"></i>白模</button>
+  <button data-skin="1" aria-pressed="false" title="01 · 藍底裂餅"><i class="dot"></i>藍底裂餅</button>
+  <button data-skin="2" aria-pressed="false" title="02 · 綠底紅羊"><i class="dot"></i>綠底紅羊</button>
  </div>
  <div class="actions row">
   <button id="how" title="操作說明（?）" aria-label="操作說明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.64 2.64 0 0 1 5.27.2c0 2.1-2.67 2.2-2.67 4M12 16.6v.1"/></svg></button>
@@ -350,10 +372,10 @@ body.photo header,body.photo footer{padding:7px 12px}
   <div class="ruler" aria-hidden="true"><div class="ticks"><i></i><i></i><i></i><i></i><i></i></div></div>
   <input type="range" id="orbit" min="0" max="360" step=".1" value="202" title="拖曳調整旋轉角度" aria-label="水平旋轉角度">
   <div class="labels" role="group" aria-label="正對各面">
-   <button data-view="0" style="--p:0%" title="A 手寫英文（1）"><b>A</b><span>手寫</span></button>
-   <button data-view="1" style="--p:25%" title="B 笑臉（2）"><b>B</b><span>笑臉</span></button>
-   <button data-view="2" style="--p:50%" title="C 主圖（3）"><b>C</b><span>主圖</span></button>
-   <button data-view="3" style="--p:75%" title="D 聯絡資訊（4）"><b>D</b><span>資訊</span></button>
+   <button data-view="0" title="A 手寫英文（1）"><b>A</b><span>手寫</span></button>
+   <button data-view="1" title="B 笑臉（2）"><b>B</b><span>笑臉</span></button>
+   <button data-view="2" title="C 主圖（3）"><b>C</b><span>主圖</span></button>
+   <button data-view="3" title="D 聯絡資訊（4）"><b>D</b><span>資訊</span></button>
    <output id="degree" aria-live="off">202°</output>
   </div>
  </div>
@@ -402,11 +424,11 @@ body.photo header,body.photo footer{padding:7px 12px}
  </section>
  <section id="bgPanel" hidden>
   <div id="sceneChoices" role="group" aria-label="背景預設">
-   <button data-bg="studio" style="--swatch:linear-gradient(155deg,#bab9b6,#e7e5e3)" title="攝影棚灰" aria-label="攝影棚灰"></button>
-   <button data-bg="#ffffff" style="--swatch:#fff" title="純白" aria-label="純白"></button>
-   <button data-bg="#242524" style="--swatch:#242524" title="炭黑" aria-label="炭黑"></button>
-   <button data-bg="#d7b899" style="--swatch:#d7b899" title="暖沙色" aria-label="暖沙色"></button>
-   <button data-bg="#c0cfda" style="--swatch:#c0cfda" title="霧藍色" aria-label="霧藍色"></button>
+   <button data-bg="studio" title="攝影棚灰" aria-label="攝影棚灰"></button>
+   <button data-bg="#ffffff" title="純白" aria-label="純白"></button>
+   <button data-bg="#242524" title="炭黑" aria-label="炭黑"></button>
+   <button data-bg="#d7b899" title="暖沙色" aria-label="暖沙色"></button>
+   <button data-bg="#c0cfda" title="霧藍色" aria-label="霧藍色"></button>
   </div>
   <div id="custom" class="row">
     <input type="color" id="pick" value="#c9c8c6" aria-label="開啟系統選色器" title="開啟系統選色器">
@@ -432,7 +454,7 @@ body.photo header,body.photo footer{padding:7px 12px}
     <label class="field">水平位置<output id="xText"></output><input aria-label="背景水平位置" type="range" id="x" min="-100" max="100" step="1" value="0"></label>
     <label class="field">垂直位置<output id="yText"></output><input aria-label="背景垂直位置" type="range" id="y" min="-100" max="100" step="1" value="0"></label>
   </div>
-  <p id="privacy">圖片只在本機讀取，支援 JPG、PNG、WebP。也可以直接拖入圖片。</p>
+  <p id="privacy">圖片只在本機處理。支援靜態 JPG、PNG、WebP、AVIF 和 BMP。上限 16 MB、2,400 萬像素，長邊最多 8,192 px。</p>
  </section>
  <button id="restoreStudio" class="restore">同時還原打光與背景</button>
 </aside>
@@ -473,8 +495,16 @@ body.photo header,body.photo footer{padding:7px 12px}
  <div class="rule"></div>
  <button id="withBG">含背景 PNG<small>4096 px</small></button>
  <button id="cutout">透明 PNG<small>4096 px</small></button>
+ <div id="shareOptions" hidden>
+  <label>互動版背景<select id="sharePhoto" aria-label="互動版背景" aria-describedby="shareHint">
+   <option value="visible" selected>只含畫面內</option>
+   <option value="none">不含圖片</option>
+   <option value="full">完整圖片</option>
+  </select></label>
+  <p id="shareHint" aria-live="polite"></p>
+ </div>
  <button id="copyHTML">另存互動版<small>HTML</small></button>
- <p>另存互動版會從上方角度開始，保留背景、打光、款式和轉速。</p>
+ <p id="saveSceneInfo">從上方角度開始，保留打光、款式和轉速。</p>
 </div>
 <div id="encodeBar" role="status" hidden>
  <div><strong id="encodeTitle"></strong><span id="encodeValue"></span></div>
@@ -901,7 +931,7 @@ el.onwebglcontextrestored=()=>location.reload();
 const sceneEl=$('#scene'),bgCanvas=$('#bgCanvas'),panel=$('#inspector'),menu=$('#exports'),dial=$('#dial');
 const defaults={az:312,elev:30,dist:75,power:100};
 const emptyBg={mode:'studio',color:'#c9c8c6',fit:'cover',size:100,x:0,y:0};
-let lamp={...defaults},bg={...emptyBg},photo=null,sourceURI='',fileLabel='',imageSerial=0,editing='',backRAF=0;
+let lamp={...defaults},bg={...emptyBg},photo=null,imageSerial=0,editing='',backRAF=0;
 const choices=[...document.querySelectorAll('[data-bg]')];
 function lightUI(){
  for(const [id,unit] of Object.entries({az:'°',elev:'°',dist:' cm',power:'%'})){
@@ -929,12 +959,16 @@ dial.onkeydown=e=>{
  const step=e.shiftKey?15:1;
  lamp.az=e.key==='Home'?0:e.key==='End'?360:wrap(lamp.az+(['ArrowRight','ArrowUp'].includes(e.key)?step:-step));lightUI();
 };
+function photoRect(w,h,bg,photo){
+ const a=photo.naturalWidth,b=photo.naturalHeight;
+ const s=(bg.fit==='cover'?Math.max(w/a,h/b):Math.min(w/a,h/b))*bg.size/100;
+ return {s,x:(w-a*s)/2+Math.abs(w-a*s)*bg.x/200,y:(h-b*s)/2+Math.abs(h-b*s)*bg.y/200};
+}
 function drawBack(ctx,w,h,bg,photo){
  ctx.fillStyle=bg.color;ctx.fillRect(0,0,w,h);
  if(bg.mode==='photo'&&photo){
   const a=photo.naturalWidth,b=photo.naturalHeight;
-  const s=(bg.fit==='cover'?Math.max(w/a,h/b):Math.min(w/a,h/b))*bg.size/100;
-  const x=(w-a*s)/2+Math.abs(w-a*s)*bg.x/200,y=(h-b*s)/2+Math.abs(h-b*s)*bg.y/200;
+  const {s,x,y}=photoRect(w,h,bg,photo);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(photo,x,y,a*s,b*s);
  }
 }
@@ -1036,18 +1070,159 @@ $('#photoChoice').onclick=()=>{if(photo)changeBackground('photo')};
 for(const id of ['size','x','y'])$('#'+id).oninput=e=>{bg[id]=Number(e.target.value);backgroundUI()};
 for(const id of ['cover','contain'])$('#'+id).onclick=()=>{Object.assign(bg,{fit:id,size:100,x:0,y:0});backgroundUI()};
 function clearPhoto(){
- cancelImport();sourceURI='';fileLabel='';photo=null;$('#preview').removeAttribute('src');$('#imageName').textContent='';
+ cancelImport();sharePhoto.value='visible';photo=null;bgCanvas.width=bgCanvas.height=1;$('#preview').removeAttribute('src');$('#imageName').textContent='';
  if(bg.mode==='photo')bg={...emptyBg};
  backgroundUI();
 }
 $('#remove').onclick=clearPhoto;
 $('#upload').onclick=$('#replace').onclick=()=>$('#file').click();
+// Gate background files before FileReader, Image.decode or createImageBitmap.
+async function checkPhotoFile(file){
+ const type=(file?.type||'').toLowerCase();
+ if(!/^image\/(jpeg|png|webp|avif|bmp)$/.test(type))
+  throw Error('請選擇靜態 JPG、PNG、WebP、AVIF 或 BMP 圖片。');
+ if(!Number.isSafeInteger(file.size)||file.size<12)throw Error('圖片是空白檔案或內容不完整。');
+ if(file.size>16*1024*1024)throw Error('圖片超過 16 MB，請縮小檔案後再試。');
+ let data;
+ try{data=new DataView(await file.arrayBuffer())}catch{throw Error('無法讀取圖片，請重新選擇檔案。')}
+ const end=data.byteLength;
+ function requireHeader(ok){if(!ok)throw Error('圖片格式與內容不符或檔頭不完整，請重新輸出靜態圖片。')}
+ function animated(){throw Error('背景僅支援靜態圖片，請先匯出單張圖片。')}
+ function dims(width,height){
+  requireHeader(width>0&&height>0);
+  if(width>8192||height>8192||width*height>24000000)
+   throw Error('圖片過大，請將長邊縮至 8192 px 以內，且總像素不超過 2,400 萬。');
+  return {width,height};
+ }
+ requireHeader(end===file.size);
+ const b=i=>data.getUint8(i),u16=(i,le=false)=>data.getUint16(i,le),u32=(i,le=false)=>data.getUint32(i,le);
+ const tag=i=>String.fromCharCode(b(i),b(i+1),b(i+2),b(i+3));
+ let budget=32768;
+ function step(){requireHeader(--budget>=0)}
+ if(type==='image/jpeg'){
+  requireHeader(u16(0)===0xffd8);
+  for(let i=2;i<end;){
+   step();requireHeader(b(i++)===255);
+   while(i<end&&b(i)===255){step();i++}
+   requireHeader(i<end);
+   const marker=b(i++);
+   if(marker===0xda||marker===0xd9)break;
+   if(marker===1||(marker>=0xd0&&marker<=0xd7))continue;
+   requireHeader(i+2<=end);
+   const len=u16(i);requireHeader(len>=2&&i+len<=end);
+   if(marker>=0xc0&&marker<=0xcf&&![0xc4,0xc8,0xcc].includes(marker)){
+    requireHeader(len>=8&&len===8+3*b(i+7)&&b(i+7)>0);
+    return dims(u16(i+5),u16(i+3));
+   }
+   i+=len;
+  }
+ }else if(type==='image/png'){
+  requireHeader(end>=33&&u32(0)===0x89504e47&&u32(4)===0x0d0a1a0a&&u32(8)===13&&tag(12)==='IHDR');
+  const size=dims(u32(16),u32(20));
+  // APNG requires its animation control chunk before the first image data.
+  for(let i=33;i+12<=end;){
+   step();const len=u32(i),name=tag(i+4);requireHeader(i+12+len<=end);
+   if(name==='acTL'||name==='fcTL')animated();
+   if(name==='IDAT')return size;
+   requireHeader(name!=='IEND'&&name!=='IHDR');
+   i+=12+len;
+  }
+ }else if(type==='image/webp'){
+  requireHeader(tag(0)==='RIFF'&&tag(8)==='WEBP'&&u32(4,true)+8===end);
+  let canvas=null,size=null;
+  for(let i=12;i<end;){
+   step();requireHeader(i+8<=end);
+   const name=tag(i),len=u32(i+4,true),p=i+8;
+   i=p+len+(len%2);requireHeader(i<=end);
+   if(name==='ANIM'||name==='ANMF')animated();
+   if(name==='VP8X'){
+    requireHeader(len===10&&!canvas);if(b(p)&2)animated();
+    canvas=dims(1+u16(p+4,true)+65536*b(p+6),1+u16(p+7,true)+65536*b(p+9));
+   }else if(name==='VP8 '){
+    requireHeader(!size&&len>=10&&u16(p+3)===0x9d01&&b(p+5)===42);
+    size=dims(u16(p+6,true)&16383,u16(p+8,true)&16383);
+   }else if(name==='VP8L'){
+    requireHeader(!size&&len>=5&&b(p)===47);
+    const bits=u32(p+1,true);size=dims((bits&16383)+1,((bits>>>14)&16383)+1);
+   }
+  }
+  requireHeader(size&&(!canvas||(canvas.width===size.width&&canvas.height===size.height)));
+  return size;
+ }else if(type==='image/bmp'){
+  requireHeader(end>=26&&u16(0)===0x424d);
+  const header=u32(14,true),offset=u32(10,true);
+  requireHeader(header+14<=offset&&offset<end);
+  if(header===12)return dims(u16(18,true),u16(20,true));
+  requireHeader([40,52,56,64,108,124].includes(header)&&u16(26,true)===1);
+  return dims(data.getInt32(18,true),Math.abs(data.getInt32(22,true)));
+ }else if(type==='image/avif'){
+  // Fixed-depth ISO BMFF walk. Match the primary item to its spatial property.
+  function boxes(i,limit,visit){
+   while(i<limit){
+    step();requireHeader(i+8<=limit);
+    const name=tag(i+4);let len=u32(i),header=8;
+    if(len===1){requireHeader(i+16<=limit&&u32(i+8)===0);header=16;len=u32(i+12)}
+    else if(!len)len=limit-i;
+    requireHeader(len>=header&&i+len<=limit);
+    visit(name,i+header,i+len);i+=len;
+   }
+  }
+  let avif=false,primary=null,gotProps=false;
+  const props=[null],links=[];
+  boxes(0,end,(name,p,e)=>{
+   if(name==='moov')animated();
+   if(name==='ftyp'){
+    requireHeader(e-p>=8&&(e-p)%4===0);
+    for(let i=p;i<e;i+=4){
+     if(i===p+4)continue;
+     step();const brand=tag(i);if(brand==='avis')animated();if(brand==='avif')avif=true;
+    }
+   }
+   if(name!=='meta')return;
+   requireHeader(p+4<=e);
+   boxes(p+4,e,(name,p,e)=>{
+    if(name==='pitm'){
+     requireHeader(primary===null&&p+6<=e&&b(p)<=1&&(!b(p)||p+8<=e));
+     primary=b(p)?u32(p+4):u16(p+4);
+    }
+    if(name!=='iprp')return;
+    boxes(p,e,(name,p,e)=>{
+     if(name==='ipma')links.push([p,e]);
+     if(name!=='ipco')return;
+     requireHeader(!gotProps);gotProps=true;
+     boxes(p,e,(name,p,e)=>{
+      if(name==='ispe'){requireHeader(p+12<=e);props.push(dims(u32(p+4),u32(p+8)))}
+      else props.push(null);
+     });
+    });
+   });
+  });
+  requireHeader(avif&&primary!==null);
+  for(const [p,e] of links){
+   requireHeader(p+8<=e&&b(p)<=1);
+   const idBytes=b(p)?4:2,wide=b(p+3)&1,num=u32(p+4);
+   let i=p+8;
+   for(let k=0;k<num;k++){
+    step();requireHeader(i+idBytes+1<=e);
+    const id=idBytes===4?u32(i):u16(i);i+=idBytes;
+    const n=b(i++);requireHeader(i+n*(1+wide)<=e);
+    for(let j=0;j<n;j++){
+     step();const index=wide?u16(i)&32767:b(i)&127;i+=1+wide;
+     if(id===primary&&props[index])return props[index];
+    }
+   }
+  }
+ }
+ requireHeader(false);
+}
+
 async function applyPhoto(uri,name,token,restore=false){
  if(!/^data:image\/(png|jpeg|webp|avif|bmp);base64,/i.test(uri))throw Error('image type');
  const img=new Image();img.src=uri;await img.decode();
  if(token!==imageSerial)return;
  if(!img.naturalWidth||!img.naturalHeight)throw Error('dimensions');
- photo=img;sourceURI=uri;fileLabel=name;
+ if(img.naturalWidth>8192||img.naturalHeight>8192||img.naturalWidth*img.naturalHeight>24000000)throw Error('dimensions');
+ photo=img;sharePhoto.value='visible';
  $('#preview').src=uri;$('#imageName').textContent=name;
  if(!restore)Object.assign(bg,{fit:'cover',size:100,x:0,y:0});
  bg.mode='photo';backgroundUI();feedback('');
@@ -1055,11 +1230,16 @@ async function applyPhoto(uri,name,token,restore=false){
 async function importFile(f){
  if(!f)return;const token=++imageSerial;busy('photo',true);
  try{
-  if(!/^image\/(jpeg|png|webp|avif|bmp)$/i.test(f.type))throw Error('image type');
+  feedback('正在檢查背景…');
+  try{await checkPhotoFile(f)}catch(e){
+   if(token===imageSerial)feedback(e instanceof RangeError?'圖片資料不完整。':e.message,5200);
+   return;
+  }
+  if(token!==imageSerial)return;
   feedback('正在載入背景…');
-  const uri=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(f)});
+  const uri=await readPhoto(f);
   if(token===imageSerial)await applyPhoto(uri,f.name,token);
- }catch(e){if(token===imageSerial)feedback('無法讀取這張圖片，請改用 JPG、PNG 或 WebP。',3500)}
+ }catch(e){if(token===imageSerial)feedback('無法讀取圖片，請改用靜態 JPG、PNG 或 WebP。',3800)}
  finally{if(token===imageSerial)busy('photo',false)}
 }
 $('#file').onchange=e=>{const file=e.target.files[0];e.target.value='';importFile(file)};
@@ -1092,7 +1272,7 @@ function positionControls(){
  offset={x:0,y:0,k:1};sceneEl.style.transform='translate('+tx+'px,'+ty+'px) scale('+ratio+')';
  bgCanvas.style.transform='';
 }
-function toggleMenu(flag){menu.hidden=!flag;if(flag)menu.scrollTop=0;$('#save').setAttribute('aria-expanded',String(flag));if(flag)poseFields(startPose.yaw,startPose.pitch)}
+function toggleMenu(flag){if(flag)describeSharing();menu.hidden=!flag;if(flag)menu.scrollTop=0;$('#save').setAttribute('aria-expanded',String(flag));if(flag)poseFields(startPose.yaw,startPose.pitch)}
 function openPanel(which){showLens(false);
  toggleMenu(false);editing=which;body.classList.toggle('editing',!!which);
  panel.hidden=!which;$('#lightPanel').hidden=which!=='light';$('#bgPanel').hidden=which!=='bg';
@@ -1876,28 +2056,113 @@ async function savePNG(includeBG){
  }
 }
 $('#withBG').onclick=()=>savePNG(true);$('#cutout').onclick=()=>savePNG(false);
-$('#copyHTML').onclick=()=>{
+const sharePhoto=$('#sharePhoto'), shareHint=$('#shareHint');
+function describeSharing(){
+ const active=bg.mode==='photo'&&!!photo;
+ $('#shareOptions').hidden=!active;
+ if(!active)return;
+ shareHint.textContent=sharePhoto.value==='full'
+  ? '會保留畫面外的影像，移除原檔名與拍攝資料。請確認整張圖都能分享。'
+  :sharePhoto.value==='none'?'不附圖片，收件人會看到攝影棚灰背景。'
+  :'依目前視窗裁切背景，包含紙盒後方的影像。會移除原檔名與拍攝資料。';
+}
+sharePhoto.onchange=describeSharing;
+function readPhoto(blob){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);reader.onerror=reader.onabort=()=>reject(Error('讀取圖片失敗'));
+  reader.readAsDataURL(blob);
+ });
+}
+async function shareBackground(image,settings,full){
+ // Freeze the visible scene at the moment of saving. No UI or model in the backdrop.
+ const w=full?image.naturalWidth:Math.max(1,el.clientWidth);
+ const h=full?image.naturalHeight:Math.max(1,el.clientHeight);
+ const nativeScale=full?1:1/photoRect(w,h,settings,image).s;
+ let scale=Math.min(nativeScale,4096/Math.max(w,h),Math.sqrt(8388608/(w*h)));
+  const canvas=document.createElement('canvas');
+  try{
+   for(let i=0;i<5;i++){
+    canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw Error('canvas');
+    if(full)ctx.drawImage(image,0,0,canvas.width,canvas.height);
+    else{
+     // Use the original viewport transform, even when output dimensions round by a fraction.
+     const r=photoRect(w,h,settings,image),mx=canvas.width/w,my=canvas.height/h;
+     ctx.fillStyle=settings.color;ctx.fillRect(0,0,canvas.width,canvas.height);
+     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+     ctx.drawImage(image,r.x*mx,r.y*my,image.naturalWidth*r.s*mx,image.naturalHeight*r.s*my);
+    }
+    // Serialize fresh pixels only. Never fall back to the original bytes.
+    const png=await new Promise(done=>canvas.toBlob(done,'image/png'));
+    if(!png||png.type!=='image/png')throw Error('image encode');
+    if(png.size<=16*1024*1024)return readPhoto(png);
+    scale*=.75;
+   }
+   throw Error('image size');
+  }finally{canvas.width=canvas.height=1}
+}
+$('#copyHTML').onclick=async()=>{
  if(operations.size)return;
- toggleMenu(false);
- const setting={lamp,bg,skin,speed,dir,playing,pose:[startPose.yaw,startPose.pitch,home[2],home[3],zoom,dx,dy],startPose,lockTilt,aspect:aspect.value};
- if(bg.mode==='photo'&&photo){setting.img=sourceURI;setting.label=fileLabel}
- const safe=JSON.stringify(setting).replace(/</g,'\\u003c');
- const page=originalPage.replace(/<script id="pose" type="application\/json">[^<]*/,()=>'<script id="pose" type="application/json">'+safe);
- downloadBlob(new Blob(['<!doctype html>\n',page],{type:'text/html;charset=utf-8'}),'豆莢羊年禮盒_自訂場景.html');
+ const setting={lamp:{...lamp},bg:{...bg},skin,speed,dir,playing,pose:[startPose.yaw,startPose.pitch,home[2],home[3],zoom,dx,dy],startPose:{...startPose},lockTilt,aspect:aspect.value};
+ const include=bg.mode==='photo'&&photo&&sharePhoto.value!=='none';
+ const full=sharePhoto.value==='full';
+ const serial=imageSerial;
+ busy('html',true);
+ try{
+  if(include){
+   feedback('正在整理分享圖片…');
+   setting.img=await shareBackground(photo,setting.bg,full);
+   if(serial!==imageSerial||bg.mode!=='photo'){feedback('背景已更換，請重新另存。',3000);return}
+   setting.label='background.png';
+   if(!full)setting.bg={...emptyBg,mode:'photo',color:setting.bg.color};
+  }else if(setting.bg.mode==='photo'){setting.bg={...emptyBg}}
+  const safe=JSON.stringify(setting).replace(/</g,'\\u003c');
+  const page=originalPage.replace(/<script id="pose" type="application\/json">[^<]*/,()=>'<script id="pose" type="application/json">'+safe);
+  downloadBlob(new Blob(['<!doctype html>\n',page],{type:'text/html;charset=utf-8'}),'豆莢羊年禮盒_自訂場景.html');
+  if(full)sharePhoto.value='visible';
+  feedback('');
+ }catch(e){feedback('無法另存互動版，請縮小背景或改選「不含圖片」。',4600)}
+ finally{busy('html',false)}
 };
+async function restoreBackground(uri){
+ if(typeof uri!=='string'||uri.length>22369646||!uri.startsWith('data:image/png;base64,'))throw Error('png');
+ const binary=atob(uri.slice(22));
+ const blob=new Blob([Uint8Array.from(binary,c=>c.charCodeAt(0))],{type:'image/png'});
+ await checkPhotoFile(blob);
+ await applyPhoto(uri,'background.png',++imageSerial,true);
+}
+function bounded(v,low,high,fallback){return Number.isFinite(v)?clamp(v,low,high):fallback}
+function savedBackground(value){
+ const b=value||{},v={...emptyBg};
+ const rgb=s=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s);
+ if(['custom','studio','photo'].includes(b.mode)||rgb(b.mode))v.mode=b.mode;
+ if(rgb(b.color))v.color=b.color;
+ if(b.fit==='contain')v.fit='contain';
+ if(typeof b.flat==='boolean')v.flat=b.flat;
+ v.size=bounded(b.size,100,300,100);
+ v.x=bounded(b.x,-100,100,0);v.y=bounded(b.y,-100,100,0);
+ return v;
+}
 async function configure(){
  let saved={};
  try{saved=JSON.parse($('#pose').textContent)}catch(e){}
- if(saved.pose?.length===7&&saved.pose.every(Number.isFinite)){
-  [yaw,pitch,depth,cy,zoom,dx,dy]=saved.pose;depth=home[2];cy=home[3];setLock(!!saved.lockTilt);
-  if(Number.isFinite(saved.startPose?.yaw)&&Number.isFinite(saved.startPose?.pitch))pinStart(saved.startPose.yaw,saved.startPose.pitch);else pinStart();
-  if(saved.aspect==='screen'||sizes[saved.aspect])aspect.value=saved.aspect;
-  lamp={...defaults,...saved.lamp};bg={...emptyBg,...saved.bg};speed=saved.speed;dir=saved.dir;
+ if(Array.isArray(saved?.pose)&&saved.pose.length===7&&saved.pose.every(Number.isFinite)){
+  [yaw,pitch,depth,cy,zoom,dx,dy]=saved.pose;depth=home[2];cy=home[3];
+  yaw=yaw%(2*PI);pitch=clamp(pitch,-PI/2,PI/2);zoom=clamp(zoom,.23,7);
+  dx=clamp(dx,-20,20);dy=clamp(dy,-20,20);setLock(!!saved.lockTilt);
+  if(Number.isFinite(saved.startPose?.yaw)&&Number.isFinite(saved.startPose?.pitch))pinStart(saved.startPose.yaw%(2*PI),clamp(saved.startPose.pitch,-PI/2,PI/2));else pinStart();
+  if(saved.aspect==='screen'||Object.prototype.hasOwnProperty.call(sizes,saved.aspect))aspect.value=saved.aspect;
+  for(const [id,lo,hi] of [['az',0,360],['elev',-90,90],['dist',25,200],['power',0,200]])
+   lamp[id]=bounded(saved.lamp?.[id],lo,hi,defaults[id]);
+  bg=savedBackground(saved.bg);
+  speed=[.25,.5,1,1.5,2].includes(saved.speed)?saved.speed:1;dir=saved.dir===-1?-1:1;
   $('#rate').value=speed;$('#rateText').textContent=speed+'×';
   $('#reverse').setAttribute('aria-pressed',String(dir<0));
   playing=!!saved.playing&&!reduced.matches;
-  if(saved.skin)await setSkin(saved.skin);
-  if(bg.mode==='photo'&&saved.img){try{await applyPhoto(saved.img,saved.label,++imageSerial,true)}catch(e){bg={...emptyBg}}}
+  if(saved.skin===1||saved.skin===2)await setSkin(saved.skin);
+  if(bg.mode==='photo'){try{await restoreBackground(saved.img)}catch(e){bg={...emptyBg}}}
  }
  mark(-1);lightUI();setPlay(playing);measure();backgroundUI();busy('init',false);feedback('');
 }
